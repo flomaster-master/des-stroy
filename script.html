@@ -1,0 +1,85 @@
+function calculatePrice() {
+  const objectType = document.getElementById("objectType").value;
+  const area = parseFloat(document.getElementById("area").value);
+  const material = document.getElementById("material").value;
+  const finish = document.getElementById("finish").value;
+  const foundation = document.getElementById("foundation").value;
+  const result = document.getElementById("result");
+
+  if (!area || area <= 0) {
+    result.innerHTML = "Пожалуйста, укажите корректную площадь.";
+    return;
+  }
+
+  let basePrice = 0;
+
+  if (objectType === "house") {
+    if (material === "brick") basePrice = 230000;
+    if (material === "gasblock") basePrice = 180000;
+    if (material === "foamblock") basePrice = 170000;
+    if (material === "wood") basePrice = 210000;
+    if (material === "frame") basePrice = 150000;
+  }
+
+  if (objectType === "bath") {
+    if (material === "brick") basePrice = 210000;
+    if (material === "gasblock") basePrice = 165000;
+    if (material === "foamblock") basePrice = 155000;
+    if (material === "wood") basePrice = 195000;
+    if (material === "frame") basePrice = 145000;
+  }
+
+  let finishPrice = 0;
+  if (finish === "basic") finishPrice = 25000;
+  if (finish === "standard") finishPrice = 50000;
+  if (finish === "premium") finishPrice = 90000;
+
+  let foundationPrice = 0;
+  if (foundation === "strip") foundationPrice = 30000;
+  if (foundation === "pile") foundationPrice = 20000;
+  if (foundation === "slab") foundationPrice = 45000;
+
+  const totalPerM2 = basePrice + finishPrice + foundationPrice;
+  const total = totalPerM2 * area;
+
+  let months = 0;
+  if (area <= 50) months = 1.5;
+  else if (area <= 100) months = 2.5;
+  else if (area <= 150) months = 4;
+  else months = 6;
+
+  result.innerHTML = `
+    <strong>Предварительный расчет:</strong><br><br>
+    Тип объекта: <b>${objectType === "house" ? "Дом" : "Баня"}</b><br>
+    Площадь: <b>${area} м²</b><br>
+    Материал: <b>${getMaterialName(material)}</b><br>
+    Отделка: <b>${getFinishName(finish)}</b><br>
+    Фундамент: <b>${getFoundationName(foundation)}</b><br><br>
+    Цена за 1 м²: <b>${totalPerM2.toLocaleString()} ₸</b><br>
+    Итоговая стоимость: <b>${total.toLocaleString()} ₸</b><br>
+    Срок строительства: <b>примерно ${months} мес.</b>
+  `;
+}
+
+function getMaterialName(material) {
+  if (material === "brick") return "Кирпич";
+  if (material === "gasblock") return "Газоблок";
+  if (material === "foamblock") return "Пеноблок";
+  if (material === "wood") return "Дерево";
+  if (material === "frame") return "Каркас";
+  return "";
+}
+
+function getFinishName(finish) {
+  if (finish === "basic") return "Базовая";
+  if (finish === "standard") return "Стандарт";
+  if (finish === "premium") return "Премиум";
+  return "";
+}
+
+function getFoundationName(foundation) {
+  if (foundation === "strip") return "Ленточный";
+  if (foundation === "pile") return "Свайный";
+  if (foundation === "slab") return "Плита";
+  return "";
+}
